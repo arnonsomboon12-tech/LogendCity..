@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logend City — ศูนย์รวมดาวน์โหลด</title>
+  <meta name="theme-color" content="#9b6bff" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Logend City" />
+  <meta property="og:title" content="Logend City — ศูนย์รวมดาวน์โหลด & รับ Whitelist" />
+  <meta property="og:description" content="รวมลิงก์ตัวเกม PC (.RAR), Mobile 32-bit, Mobile 64-bit พร้อมคู่มือการเข้าเกมและรับ Whitelist 5 ขั้นตอน" />
+  <meta property="og:url" content="https://arnonsomboon12-tech.github.io/-logend-city-rp/" />
+  <meta property="og:image" content="https://cdn.discordapp.com/attachments/1576574312259780708/1583327893658927266/Messenger_creation_76425803-6420-49BD-B62C-BC901C66F73C.png?ex=6b25fc82&is=6b24ab02&hm=c6267ed44160ee6980a1ab4fb4d29f9edcf7642a1a0518168b2241e62ce2b349&" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0d061b;
+      --bg-2: #1f0d3d;
+      --card: rgba(31, 14, 62, 0.84);
+      --card-hover: rgba(48, 22, 94, 0.96);
+      --border: rgba(196, 156, 255, 0.30);
+      --text: #fbf9ff;
+      --muted: #cec4ea;
+      --sky: #5ce1ff;
+      --pink: #ff6fd8;
+      --violet: #9b6bff;
+      --gold: #ffd166;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Kanit", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(92, 225, 255, 0.26), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(255, 111, 216, 0.26), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(155, 107, 255, 0.22), transparent 48%),
+        linear-gradient(165deg, var(--bg-1), var(--bg-2));
+      padding: 20px 14px 56px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      margin-bottom: 22px;
+    }
+
+    .cover-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #170a2e;
+      overflow: hidden;
+    }
+
+    .cover-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(18, 8, 36, 0.96) 0%,
+        rgba(18, 8, 36, 0.25) 48%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-body {
+      position: relative;
+      padding: 20px 22px 24px;
+      margin-top: -18px;
+      z-index: 2;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(92, 225, 255, 0.16);
+      color: var(--sky);
+      border: 1px solid rgba(92, 225, 255, 0.4);
+      letter-spacing: 0.4px;
+    }
+
+    .badge.pink {
+      background: rgba(255, 111, 216, 0.18);
+      color: #ffa6e8;
+      border-color: rgba(255, 111, 216, 0.42);
+    }
+
+    h1 {
+      font-size: clamp(26px, 5.5vw, 38px);
+      font-weight: 800;
+      line-height: 1.12;
+      background: linear-gradient(90deg, #ffffff 0%, #9ceeff 55%, #ff9be5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(196, 156, 255, 0.22);
+      border-radius: 16px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 14px 18px;
+      border-radius: 15px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-discord {
+      background: linear-gradient(135deg, #5865f2, #8b5cf6);
+      color: #fff;
+    }
+
+    .btn-fb {
+      background: linear-gradient(135deg, #1877f2, #00c6ff);
+      color: #fff;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 26px 0 13px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--sky), var(--pink));
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 13px;
+    }
+
+    .dl-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(92, 225, 255, 0.52);
+    }
+
+    .dl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .dl-platform {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .dl-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .dl-spec {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tag-pill {
+      background: linear-gradient(135deg, rgba(92, 225, 255, 0.18), rgba(255, 111, 216, 0.18));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-dl {
+      background: linear-gradient(135deg, var(--sky), var(--pink));
+      color: #120624;
+    }
+
+    .btn-dl.pc {
+      background: linear-gradient(135deg, var(--gold), #ff8fab);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .guide-card.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .guide-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 111, 216, 0.55);
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(135deg, var(--sky), var(--pink));
+      color: #120624;
+      flex-shrink: 0;
+    }
+
+    .guide-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .guide-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    @media (max-width: 580px) {
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .social-row,
+      .guide-grid { grid-template-columns: 1fr; }
+      .guide-card.span-2 { grid-column: auto; }
+      .hero-body { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="cover-box">
+        <img
+          src="https://cdn.discordapp.com/attachments/1576574312259780708/1583327893658927266/Messenger_creation_76425803-6420-49BD-B62C-BC901C66F73C.png?ex=6b25fc82&is=6b24ab02&hm=c6267ed44160ee6980a1ab4fb4d29f9edcf7642a1a0518168b2241e62ce2b349&"
+          alt="Logend City Cover"
+          onerror="this.onerror=null;this.src='./cover.jpg';"
+        />
+      </div>
+      <div class="hero-body">
+        <div class="badge-row">
+          <span class="badge">LOGEND CITY</span>
+          <span class="badge pink">OFFICIAL PORTAL</span>
+        </div>
+        <h1>Logend City — ศูนย์รวมดาวน์โหลด</h1>
+        <p class="sub">รวมลิงก์ตัวเกมครบทุกแพลตฟอร์มและคู่มือการเข้าเกมแบบซิงก์เหมือนกันทุกเครื่อง</p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">3</div>
+            <div class="stat-label">แพลตฟอร์ม</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">ขั้นตอนเข้าเกม</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">ลิงก์ตรงกลาง</div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a class="btn btn-discord" href="https://discord.gg/HPhARw7DBb" target="_blank" rel="noopener noreferrer">
+            เข้า Discord เซิร์ฟเวอร์
+          </a>
+          <a class="btn btn-fb" href="https://www.facebook.com/share/g/1bu1PUqh83/" target="_blank" rel="noopener noreferrer">
+            กลุ่ม / เพจ Facebook
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">เลือกแพลตฟอร์มและเวอร์ชันที่ต้องการ</h2>
+    </div>
+
+    <div class="grid">
+      <article class="dl-card">
+        <div class="dl-top">
+          <div>
+            <div class="dl-platform">PC / คอมพิวเตอร์</div>
+            <div class="dl-name">ตัวเกมคอม | Logend City (.RAR)</div>
+            <div class="dl-spec">สำหรับ Windows PC — แพ็กเกจเต็ม Logend Town</div>
+          </div>
+          <span class="tag-pill">PC RAR</span>
+        </div>
+        <a class="btn btn-dl pc" href="https://www.mediafire.com/file/52xruudj0mn6oyp/Logend+Town.rar/file" target="_blank" rel="noopener noreferrer">
+          ดาวน์โหลดตัวเกมคอม (MediaFire)
+        </a>
+      </article>
+
+      <article class="dl-card">
+        <div class="dl-top">
+          <div>
+            <div class="dl-platform">MOBILE / มือถือ</div>
+            <div class="dl-name">MOBILE 32BIT | Logend City</div>
+            <div class="dl-spec">สำหรับเครื่อง Android รุ่นเก่า / สเปกเบา รองรับ 32-bit</div>
+          </div>
+          <span class="tag-pill">32-BIT</span>
+        </div>
+        <a class="btn btn-dl" href="https://drive.google.com/file/d/1pE4_e0tmAutI5x4JBVvE4nxvVVtjXWPO/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          ดาวน์โหลด Mobile 32-bit (Google Drive)
+        </a>
+      </article>
+
+      <article class="dl-card">
+        <div class="dl-top">
+          <div>
+            <div class="dl-platform">MOBILE / มือถือ</div>
+            <div class="dl-name">MOBILE 64BIT | Logend City</div>
+            <div class="dl-spec">สำหรับเครื่อง Android รุ่นใหม่ รองรับ 64-bit เต็มประสิทธิภาพ</div>
+          </div>
+          <span class="tag-pill">64-BIT</span>
+        </div>
+        <a class="btn btn-dl" href="https://drive.google.com/file/d/1Z3I9vifrTcRILwa7gZcrtlSCmLajZv_c/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          ดาวน์โหลด Mobile 64-bit (Google Drive)
+        </a>
+      </article>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">คู่มือการเข้าเกมและรับ Whitelist (5 ขั้นตอน)</h2>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <div class="step-row">
+          <span class="step-num">1</span>
+          <div class="guide-title">ดาวน์โหลด</div>
+        </div>
+        <p class="guide-desc">เลือกปุ่มดาวน์โหลดให้ตรงกับเครื่อง (PC, Mobile 32-bit หรือ Mobile 64-bit) แล้วรอจนไฟล์โหลดครบ 100%</p>
+      </article>
+
+      <article class="guide-card">
+        <div class="step-row">
+          <span class="step-num">2</span>
+          <div class="guide-title">ลงไฟล์</div>
+        </div>
+        <p class="guide-desc">บน PC ให้แตกไฟล์ <code>Logend Town.rar</code> ส่วนบนมือถือให้ติดตั้ง APK และวางไฟล์ตามโฟลเดอร์ให้เรียบร้อย</p>
+      </article>
+
+      <article class="guide-card">
+        <div class="step-row">
+          <span class="step-num">3</span>
+          <div class="guide-title">โหลดในตัวเกม</div>
+        </div>
+        <p class="guide-desc">เปิดตัวเกมและรอให้ดาวน์โหลดแพ็กเกจ/ข้อมูลเสริมในตัวเกมจนเสร็จสมบูรณ์ก่อนเข้าสู่หน้าหลัก</p>
+      </article>
+
+      <article class="guide-card">
+        <div class="step-row">
+          <span class="step-num">4</span>
+          <div class="guide-title">ล็อกอิน</div>
+        </div>
+        <p class="guide-desc">เข้าสู่ระบบบัญชีหรือกรอกชื่อตัวละครให้ถูกต้อง และเตรียมข้อมูลสำหรับยืนยันตัวตน</p>
+      </article>
+
+      <article class="guide-card span-2">
+        <div class="step-row">
+          <span class="step-num">5</span>
+          <div class="guide-title">รับ whitelist</div>
+        </div>
+        <p class="guide-desc">เข้าร่วม Discord หรือกลุ่ม Facebook แล้วส่งคำขอรับ Whitelist ตามห้องและกติกาที่ทีมงานกำหนด</p>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
